@@ -298,6 +298,26 @@ output : 0bc1c5cf4cc8f4915cdf888eca02682416c6be663d7706b9fb0933038ab9981a
 
 
 
+import hashlib
+
+def sha256(data):
+    return hashlib.sha256(data.encode()).hexdigest()
+
+# Transactions
+a = sha256("Transaction 1")
+b = sha256("Transaction 2")
+c = sha256("Transaction 3")
+d = sha256("Transaction 4")
+
+# First level
+h1 = sha256(a + b)
+h2 = sha256(c + d)
+
+# Merkle Root
+root = sha256(h1 + h2)
+
+print("Merkle Root:", root)
+
 
 
 
